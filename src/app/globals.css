@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 216 100% 98%; /* Lighter blue-tinted white */
+    --foreground: 222 84% 10%; /* Very dark blue */
+    --card: 255 100% 100%;
+    --card-foreground: 222 84% 10%;
+    --popover: 255 100% 100%;
+    --popover-foreground: 222 84% 10%;
+    --primary: 210 100% 20%; /* Deep, saturated blue (#003366) */
+    --primary-foreground: 0 100% 100%; /* (#1a2140) */
+    --secondary: 228 28% 31%; /* (#384266) */
+    --secondary-foreground: 222 47% 11%;
+    --muted: 222 16% 93%;
+    --muted-foreground: 222 10% 45%;
+    --accent: 43 74% 77%; /* Sharp yellow (#edd499) */
+    --accent-foreground: 222 84% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 16% 88%;
+    --input: 222 16% 93%;
+    --ring: 222 84% 40%;
+    --chart-1: 142 71% 45%;
+    --chart-2: 45 100% 58%;
+    --chart-3: 0 84% 60%;
+    --chart-4: 262 84% 59%;
+    --chart-5: 210 89% 60%;
+    --radius: 0.5rem;
+    --sidebar-background: 222 84% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 222 84% 25%;
+    --sidebar-accent: 222 84% 20%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 84% 15%;
+    --sidebar-ring: 210 40% 98%;
+  }
+
+  .dark {
+    --background: 222 84% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 84% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 84% 25%;
+    --secondary: 222 84% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 84% 12%;
+    --muted-foreground: 222 10% 60%;
+    --accent: 45 100% 58%;
+    --accent-foreground: 40 67 75 84% 10%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 84% 12%;
+    --input: 222 84% 12%;
+    --ring: 45 100% 58%;
+    --sidebar-background: 222 84% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 40% 98%;
+    --sidebar-primary-foreground: 222 84% 25%;
+    --sidebar-accent: 222 84% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 84% 12%;
+    --sidebar-ring: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0) 80%
+    );
+    animation: shimmer 2.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(50%);
+    }
+  }
+}
+
+/* globals.css */
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
